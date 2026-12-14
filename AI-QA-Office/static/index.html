@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>AI QA Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/gemini-status.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="AI QA Office home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>AI QA</strong><small>OFFICE</small></span>
+      </a>
+      <div class="workspace-switcher"><span class="workspace-dot"></span><span>Product workspace</span><span class="chevron">⌄</span></div>
+      <p class="nav-caption" data-i18n="workspace">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon">◫</span><span data-i18n="overview">Overview</span></a>
+        <a class="nav-link" href="#office" data-view="office"><span class="nav-icon">▦</span><span data-i18n="virtualOffice">Virtual office</span><span class="nav-count">05</span></a>
+        <a class="nav-link" href="#analysis" data-view="analysis"><span class="nav-icon">⌁</span><span data-i18n="storyAnalysis">Story analysis</span></a>
+        <a class="nav-link" href="#activity" data-view="activity"><span class="nav-icon">◷</span><span data-i18n="activity">Activity</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><span class="connection-pulse" id="gemini-status-dot" data-status="not-configured"></span><div class="connection-copy"><strong data-i18n="geminiConnection">Gemini connection</strong><small id="gemini-status-label">Not Configured</small></div><button class="connection-retry" id="gemini-status-retry" type="button" title="Test Gemini connection" aria-label="Test Gemini connection">↻</button></div>
+        <button class="profile-button" type="button"><span class="avatar avatar-owner">AS</span><span class="profile-copy"><strong>Ahmed Shosha</strong><small data-i18n="workspaceOwner">Workspace owner</small></span><span class="profile-menu">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span data-i18n="workspace">WORKSPACE</span><span>/</span><strong id="breadcrumb-current" data-i18n="overview">Overview</strong></div>
+        <div class="top-actions"><span class="date-chip"><span class="date-icon">◷</span><span id="today-label">MON, DEC 11</span></span><button class="lang-button" id="language-toggle" type="button" aria-label="Switch language">عربي</button><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><span class="avatar avatar-top">AS</span></div>
+      </header>
+
+      <section class="page-section active-section" id="overview-view">
+        <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="qaCommandCenter">QA COMMAND CENTER</span></p><h1><span data-i18n="goodMorning">Good morning, Ahmed</span><span class="wave">✳</span></h1><p class="welcome-sub" data-i18n="overviewSub">Your virtual QA team is ready to turn stories into confidence.</p></div><button class="primary-button" data-nav="analysis"><span>＋</span><span data-i18n="newAnalysis">New analysis</span></button></div>
+
+        <div class="metrics-grid">
+          <article class="metric-panel metric-team"><div class="metric-top"><span data-i18n="teamCapacity">TEAM CAPACITY</span><span class="metric-symbol">◉</span></div><div class="metric-main"><strong>05</strong><span data-i18n="specialistsOnline">specialists online</span></div><div class="mini-avatars"><span class="avatar av-mint">TL</span><span class="avatar av-coral">SA</span><span class="avatar av-gold">RA</span><span class="avatar av-sky">QE</span><span class="avatar av-rose">QR</span></div><div class="metric-foot"><span class="status-dot"></span><span data-i18n="allAgentsReady">All agents ready</span></div></article>
+          <article class="metric-panel"><div class="metric-top"><span data-i18n="storiesReviewed">STORIES REVIEWED</span><span class="metric-symbol amber">⌁</span></div><div class="metric-main"><strong id="reviewed-count">00</strong><span data-i18n="thisWorkspace">in this workspace</span></div><div class="sparkline" aria-hidden="true"><i style="height:24%"></i><i style="height:37%"></i><i style="height:30%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:63%"></i><i style="height:92%"></i><i style="height:72%"></i><i style="height:100%"></i></div><div class="metric-foot"><span class="muted" data-i18n="storedLocally">Stored locally</span></div></article>
+          <article class="metric-panel metric-focus"><div class="metric-top"><span data-i18n="workflowMode">WORKFLOW MODE</span><span class="metric-symbol mint">✳</span></div><div class="mode-label"><span class="mode-dot"></span><strong id="workflow-mode-label">DEMO MODE</strong></div><p id="workflow-mode-note" data-i18n="demoModeNote">Transparent, rule-based sample outputs</p><div class="metric-foot"><span class="muted" data-i18n="geminiOptional">Gemini is optional</span><span class="mode-arrow">↗</span></div></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="liveFloor">LIVE FLOOR</span></p><h2 data-i18n="teamAtWork">Your team at work</h2></div><button class="text-button" data-nav="office"><span data-i18n="viewOffice">View office</span><span>↗</span></button></div>
+        <section class="office-panel" aria-label="Interactive isometric virtual office">
+          <div class="office-header"><div class="office-title"><span class="live-tag"><i></i><span data-i18n="live">LIVE</span></span><strong data-i18n="virtualQaOffice">Virtual QA office</strong><span class="office-location">· <span data-i18n="floorOne">Floor 01</span></span></div><div class="office-controls"><span class="time-label">09:41 AM</span><button class="office-control" id="office-recenter" title="Recenter office" aria-label="Recenter office">⌖</button><button class="office-control" id="office-expand" title="Focus office view" aria-label="Focus office view">⛶</button></div></div>
+          <div class="office-scene-wrap"><div class="office-scene" id="office-scene">
+            <div class="office-floor"><div class="floor-grid"></div><div class="floor-label label-north">NORTH WING</div><div class="floor-label label-south">COLLABORATION BAY</div><div class="plant plant-one"><span></span><i></i></div><div class="plant plant-two"><span></span><i></i></div><div class="meeting-table"><div></div><i></i><i></i><i></i></div>
+              <div class="desk desk-leader" data-agent="leader"><div class="desk-top"><div class="monitor monitor-green"><span></span><i></i></div><div class="keyboard"></div><div class="mug"></div></div><div class="desk-leg"></div><div class="chair"></div><div class="agent-figure figure-leader"><span class="agent-head"></span><span class="agent-body"></span></div><div class="desk-label"><b>Mara</b><span>TEAM LEADER</span></div><div class="station-state"><i></i></div></div>
+              <div class="desk desk-story" data-agent="story"><div class="desk-top"><div class="monitor monitor-coral"><span></span><i></i></div><div class="keyboard"></div><div class="paper-stack"></div></div><div class="desk-leg"></div><div class="chair"></div><div class="agent-figure figure-story"><span class="agent-head"></span><span class="agent-body"></span></div><div class="desk-label"><b>Noah</b><span>STORY ANALYST</span></div><div class="station-state"><i></i></div></div>
+              <div class="desk desk-requirements" data-agent="requirements"><div class="desk-top"><div class="monitor monitor-gold"><span></span><i></i></div><div class="keyboard"></div><div class="mug"></div></div><div class="desk-leg"></div><div class="chair"></div><div class="agent-figure figure-requirements"><span class="agent-head"></span><span class="agent-body"></span></div><div class="desk-label"><b>Layla</b><span>REQUIREMENT ANALYST</span></div><div class="station-state"><i></i></div></div>
+              <div class="desk desk-qa" data-agent="qa"><div class="desk-top"><div class="monitor monitor-sky"><span></span><i></i></div><div class="keyboard"></div><div class="paper-stack"></div></div><div class="desk-leg"></div><div class="chair"></div><div class="agent-figure figure-qa"><span class="agent-head"></span><span class="agent-body"></span></div><div class="desk-label"><b>Theo</b><span>QA ENGINEER</span></div><div class="station-state"><i></i></div></div>
+              <div class="desk desk-reviewer" data-agent="reviewer"><div class="desk-top"><div class="monitor monitor-rose"><span></span><i></i></div><div class="keyboard"></div><div class="mug"></div></div><div class="desk-leg"></div><div class="chair"></div><div class="agent-figure figure-reviewer"><span class="agent-head"></span><span class="agent-body"></span></div><div class="desk-label"><b>Amira</b><span>QA REVIEWER</span></div><div class="station-state"><i></i></div></div>
+            </div>
+          </div></div>
+          <div class="office-footer"><div class="office-legend"><span><i class="legend-idle"></i><span data-i18n="idle">Idle</span></span><span><i class="legend-working"></i><span data-i18n="working">Working</span></span><span><i class="legend-completed"></i><span data-i18n="completed">Completed</span></span></div><div class="office-hint"><span>↖</span><span data-i18n="selectWorkstation">Select a workstation for agent details</span></div></div>
+        </section>
+
+        <div class="below-grid"><section class="agent-list-panel"><div class="panel-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourSpecialists">YOUR SPECIALISTS</span></p><h2 data-i18n="agentRoster">Agent roster</h2></div><button class="icon-button panel-more" aria-label="More agent options">···</button></div><div id="agent-roster" class="agent-roster"></div></section>
+          <section class="activity-panel" id="activity"><div class="panel-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="latestUpdates">LATEST UPDATES</span></p><h2 data-i18n="activityFeed">Activity feed</h2></div><button class="text-button" data-nav="activity"><span data-i18n="seeAll">See all</span><span>↗</span></button></div><div class="activity-list" id="activity-list"><div class="empty-activity"><span class="empty-icon">◷</span><span data-i18n="activityEmpty">Your team's work will appear here.</span></div></div></section></div>
+      </section>
+
+      <section class="page-section" id="office-view"><div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="teamFloor">TEAM FLOOR</span></p><h1 data-i18n="virtualOffice">Virtual office</h1><p class="welcome-sub" data-i18n="officeSub">Five specialists, one shared QA workflow.</p></div><button class="primary-button" data-nav="analysis"><span>＋</span><span data-i18n="newAnalysis">New analysis</span></button></div><div class="office-panel office-page-panel" id="office-page-panel"></div><div class="office-extra"><h2 data-i18n="agentRoster">Agent roster</h2><div id="agent-roster-full" class="agent-grid-full"></div></div></section>
+
+      <section class="page-section" id="analysis-view"><div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="analysisWorkspace">ANALYSIS WORKSPACE</span></p><h1 data-i18n="storyAnalysis">Story analysis</h1><p class="welcome-sub" data-i18n="analysisSub">Turn a product story into structured, reviewable QA coverage.</p></div><span class="privacy-note"><span>◉</span><span data-i18n="localOnly">Local storage</span></span></div>
+        <div class="analysis-layout"><form class="story-form" id="analysis-form"><div class="form-heading"><span class="form-step">01</span><div><h2 data-i18n="storyInput">Story input</h2><p data-i18n="storyInputSub">Add the source story for your team to review.</p></div></div><label for="story-title" data-i18n="storyTitle">Story title</label><input id="story-title" name="title" type="text" maxlength="160" placeholder="e.g. Secure password reset" required minlength="3"><div class="label-row"><label for="story-text" data-i18n="userStory">User story</label><span class="required-note" data-i18n="required">REQUIRED</span></div><textarea id="story-text" name="story" maxlength="12000" minlength="20" placeholder="As a registered user, I want to reset my password securely, so I can regain access to my account." required></textarea><div class="textarea-foot"><span data-i18n="storyHint">Include the user, goal, and expected outcome.</span><span id="character-count">0 / 12,000</span></div><div class="form-note"><span>ⓘ</span><span data-i18n="geminiPrivacy">With Gemini enabled, story text is sent to Google for analysis.</span></div><button class="primary-button submit-button" id="submit-analysis" type="submit"><span class="button-label" data-i18n="runAnalysis">Run analysis</span><span class="button-arrow">→</span></button></form>
+          <section class="results-panel" id="results-panel"><div class="results-placeholder"><div class="placeholder-art"><span class="placeholder-ring ring-one"></span><span class="placeholder-ring ring-two"></span><span class="placeholder-spark">✳</span><span class="placeholder-node node-one"></span><span class="placeholder-node node-two"></span><span class="placeholder-node node-three"></span></div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="awaitingStory">AWAITING STORY</span></p><h2 data-i18n="resultsAppear">Your analysis will appear here</h2><p data-i18n="resultsPlaceholderSub">Submit a story to see its requirements, test scenarios, and review findings.</p><div class="pipeline-preview"><span>STORY</span><i>→</i><span>REQUIREMENTS</span><i>→</i><span>QA</span><i>→</i><span>REVIEW</span></div></div></section></div>
+      </section>
+
+      <section class="page-section" id="activity-view"><div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="workspaceHistory">WORKSPACE HISTORY</span></p><h1 data-i18n="activity">Activity</h1><p class="welcome-sub" data-i18n="activitySub">A local record of recent analysis runs.</p></div><button class="primary-button" data-nav="analysis"><span>＋</span><span data-i18n="newAnalysis">New analysis</span></button></div><section class="history-panel"><div class="panel-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="recentRuns">RECENT RUNS</span></p><h2 data-i18n="analysisHistory">Analysis history</h2></div></div><div id="history-list" class="history-list"></div></section></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="agent-dialog" id="agent-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close">×</button><div id="agent-dialog-content"></div></dialog>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
