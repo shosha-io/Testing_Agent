@@ -1,5 +1,6 @@
 # AI QA Office
 
+===========
 AI QA Office is a local-first QA analysis workspace with ten distinct agents. Ahmed (Business Analyst), Nora (Requirements Analyst), Adam (QA Engineer), and Sara (QA Reviewer) run the core workflow sequentially. Daniel (Test Data Specialist), Omar (API & Integration Tester), Maya (UI & Functional Tester), Ryan (Test Automation Engineer), and Ziad (Defect & Root Cause Analyst) run only when story and core outputs match their expertise. Alex (QA Lead & Coverage Auditor) collects the results and runs the final coverage audit. When Gemini is not configured, the app labels its rule-based output as a demo and marks agents as skipped; it does not claim mock output is AI-generated.
 
 ## Run on Windows
